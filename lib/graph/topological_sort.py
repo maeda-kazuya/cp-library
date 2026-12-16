@@ -1,47 +1,44 @@
-# LeetCode No.210
-from collections import deque, defaultdict
+"""トポロジカルソート（Kahn のアルゴリズム）
 
-class Solution(object):
-    def findOrder(self, numCourses, prerequisites):
-        # 入力辺、出力辺のそれぞれに対してグラフを用意する
-        in_degrees, out_degrees = defaultdict(list), defaultdict(list)
-        arr, s = [], set(list(range(numCourses)))
+topological_sort(n, edges) -> list | None
+- edges: (u, v) は u -> v の有向辺（頂点は 0..n-1）
+- 閉路がある場合は None を返す
+- heapq 版 (lexicographic=True) で辞書順最小の順序を返す
+計算量: O(V + E)（辞書順最小版は O((V + E) log V)）
 
-        for edge in prerequisites:
-            dst, src = edge[0], edge[1]
-            out_degrees[src].append(dst)
-            in_degrees[dst].append(src)
+使用例:
+    topological_sort(4, [(0, 1), (1, 2), (0, 3)])  # [0, 1, 3, 2] など
 
-            # 入力辺を持つノードを除外
-            if dst in s:
-                s.remove(dst)
+関連問題: ref/top_sort.md
+"""
+from collections import deque
+from heapq import heapify, heappop, heappush
 
-        # 入力辺を持たないノードをqに入れる
-        q = deque(list(s))
 
-        # 入力辺を持たないノードがなくなるまで繰り返す
+def topological_sort(n, edges, lexicographic=False):
+    g = [[] for _ in range(n)]
+    indeg = [0] * n
+    for u, v in edges:
+        g[u].append(v)
+        indeg[v] += 1
+    order = []
+    if lexicographic:
+        hq = [v for v in range(n) if indeg[v] == 0]
+        heapify(hq)
+        while hq:
+            v = heappop(hq)
+            order.append(v)
+            for u in g[v]:
+                indeg[u] -= 1
+                if indeg[u] == 0:
+                    heappush(hq, u)
+    else:
+        q = deque(v for v in range(n) if indeg[v] == 0)
         while q:
-            node = q.popleft()
-            arr.append(node)
-
-            # 隣接ノードを走査
-            for adj in list(out_degrees[node]):
-                # nodeからの入力辺を削除
-                in_degrees[adj].remove(node)
-
-                # 隣接ノードの入力辺の数が0になった場合、qに追加する
-                if len(in_degrees[adj]) == 0:
-                    q.append(adj)
-
-            # nodeをグラフから削除
-            del out_degrees[node]
-
-        # グラフから全てのノードが削除されていればトポロジカルソート完了
-        if len(out_degrees) == 0:
-            return arr
-        # グラフに入力辺を持つノードが残っている場合、閉路が存在する（トポロジカルソート不可）
-        else:
-            return []
-
-
-
+            v = q.popleft()
+            order.append(v)
+            for u in g[v]:
+                indeg[u] -= 1
+                if indeg[u] == 0:
+                    q.append(u)
+    return order if len(order) == n else None
