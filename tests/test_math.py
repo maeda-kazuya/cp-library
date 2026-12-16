@@ -56,3 +56,44 @@ def test_combination(load):
     assert c.homo(3, 2) == 6
     c2 = m.Combination(10, 10**9 + 7)
     assert c2.comb(10, 3) == 120
+
+
+def test_spf(load):
+    m = load("lib/math/spf.py")
+    pf = load("lib/math/prime_factorization.py")
+    spf = m.build_spf(3000)
+    for x in range(1, 3001):
+        assert m.factorize_spf(x, spf) == pf.factorize(x)
+
+
+def test_ext_gcd_crt(load):
+    m = load("lib/math/ext_gcd.py")
+    rng = random.Random(0)
+    for _ in range(500):
+        a, b = rng.randint(0, 100), rng.randint(0, 100)
+        g, x, y = m.ext_gcd(a, b)
+        assert g == math.gcd(a, b) and a * x + b * y == g
+    assert m.crt([2, 3, 2], [3, 5, 7]) == (23, 105)
+    for _ in range(300):
+        ms = [rng.randint(1, 12) for _ in range(rng.randint(1, 3))]
+        rs = [rng.randrange(mi) for mi in ms]
+        L = math.lcm(*ms)
+        sols = [x for x in range(L) if all(x % mi == ri for ri, mi in zip(rs, ms))]
+        assert m.crt(rs, ms) == ((sols[0], L) if sols else (0, 0))
+
+
+def test_matrix(load):
+    m = load("lib/math/matrix.py")
+    fib = [0, 1]
+    for _ in range(100):
+        fib.append(fib[-1] + fib[-2])
+    for n in range(100):
+        assert m.mat_pow([[1, 1], [1, 0]], n, 10**9 + 7)[0][1] == fib[n] % (10**9 + 7)
+
+
+def test_euler_phi(load):
+    m = load("lib/math/euler_phi.py")
+    table = m.euler_phi_table(300)
+    for n in range(1, 301):
+        expect = sum(math.gcd(n, k) == 1 for k in range(1, n + 1))
+        assert m.euler_phi(n) == table[n] == expect
