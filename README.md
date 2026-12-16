@@ -1,15 +1,115 @@
 # cp-library
 
-AtCoder / LeetCode 用の Python 競技プログラミングライブラリ。
+**English** | [日本語](#日本語)
 
-## 使い方
+## English
+
+A Python library for competitive programming (AtCoder, LeetCode and other judges).
+
+### Usage
+
+- Every file in `lib/` is a **self-contained snippet**. Copy the whole file and paste it into your submission.
+- For AtCoder, copy `template.py` and write your solution in `main()`, with snippets pasted above it. Choose **PyPy** as the submission language when available.
+- For LeetCode, paste the functions or classes above `class Solution`.
+- See [docs/usage.md](docs/usage.md) (Japanese) for a step-by-step guide and Python/PyPy tips.
+
+### Snippet conventions
+
+1. No dependencies other than the standard library (snippets never import each other)
+2. Only definitions at the top level. Examples live in the docstring or under `if __name__ == "__main__":`
+3. A docstring at the top describes usage, complexity and examples
+4. Problem-specific solutions live in `examples/`
+5. Written to be fast on PyPy (no deep recursion)
+
+### Snippets
+
+| File | Description |
+|---|---|
+| [`lib/dp/digit_dp.py`](lib/dp/digit_dp.py) | Digit DP template |
+| [`lib/dp/interval_dp.py`](lib/dp/interval_dp.py) | Interval DP template |
+| [`lib/dp/knapsack.py`](lib/dp/knapsack.py) | Knapsack problems (0-1, unbounded, by value) |
+| [`lib/dp/lis.py`](lib/dp/lis.py) | Longest increasing subsequence with restoration |
+| [`lib/ds/fenwick_tree.py`](lib/ds/fenwick_tree.py) | Fenwick tree (binary indexed tree) |
+| [`lib/ds/lazy_segment_tree.py`](lib/ds/lazy_segment_tree.py) | Lazy segment tree (range apply, range query) |
+| [`lib/ds/segment_tree.py`](lib/ds/segment_tree.py) | Segment tree (iterative, generic monoid) |
+| [`lib/ds/sorted_multiset.py`](lib/ds/sorted_multiset.py) | Sorted multiset (square-root decomposition, like C++ `std::multiset`) |
+| [`lib/ds/trie.py`](lib/ds/trie.py) | Trie (prefix tree) |
+| [`lib/ds/union_find.py`](lib/ds/union_find.py) | Union-Find (disjoint set union) |
+| [`lib/ds/union_find_dict.py`](lib/ds/union_find_dict.py) | Union-Find with arbitrary hashable keys |
+| [`lib/graph/bellman_ford.py`](lib/graph/bellman_ford.py) | Bellman-Ford (shortest paths with negative edges) |
+| [`lib/graph/bfs.py`](lib/graph/bfs.py) | Breadth-first search (graph and grid) |
+| [`lib/graph/bipartite.py`](lib/graph/bipartite.py) | Bipartite check (2-coloring) |
+| [`lib/graph/dijkstra.py`](lib/graph/dijkstra.py) | Dijkstra (single-source shortest paths, non-negative weights) |
+| [`lib/graph/euler_tour.py`](lib/graph/euler_tour.py) | Euler tour (subtrees as ranges) |
+| [`lib/graph/kruskal.py`](lib/graph/kruskal.py) | Minimum spanning tree (Kruskal) |
+| [`lib/graph/lca.py`](lib/graph/lca.py) | Lowest common ancestor (binary lifting) |
+| [`lib/graph/scc.py`](lib/graph/scc.py) | Strongly connected components (Kosaraju, iterative) |
+| [`lib/graph/topological_sort.py`](lib/graph/topological_sort.py) | Topological sort (Kahn) |
+| [`lib/graph/tree_diameter.py`](lib/graph/tree_diameter.py) | Tree diameter |
+| [`lib/graph/warshall_floyd.py`](lib/graph/warshall_floyd.py) | Floyd-Warshall (all-pairs shortest paths) |
+| [`lib/graph/zero_one_bfs.py`](lib/graph/zero_one_bfs.py) | 0-1 BFS |
+| [`lib/math/combination.py`](lib/math/combination.py) | Binomial coefficients nCr mod p |
+| [`lib/math/divisors.py`](lib/math/divisors.py) | Divisors |
+| [`lib/math/euler_phi.py`](lib/math/euler_phi.py) | Euler's totient function |
+| [`lib/math/ext_gcd.py`](lib/math/ext_gcd.py) | Extended Euclid and Chinese remainder theorem |
+| [`lib/math/gcd_lcm.py`](lib/math/gcd_lcm.py) | GCD and LCM of lists |
+| [`lib/math/matrix.py`](lib/math/matrix.py) | Matrix multiplication and power (mod) |
+| [`lib/math/modinv.py`](lib/math/modinv.py) | Modular inverse |
+| [`lib/math/prime_factorization.py`](lib/math/prime_factorization.py) | Prime factorization (trial division) |
+| [`lib/math/sieve.py`](lib/math/sieve.py) | Sieve of Eratosthenes |
+| [`lib/math/spf.py`](lib/math/spf.py) | Smallest prime factor sieve |
+| [`lib/search/binary_search.py`](lib/search/binary_search.py) | Binary search (integer and real) |
+| [`lib/search/bit_search.py`](lib/search/bit_search.py) | Bit brute force (subset enumeration) |
+| [`lib/search/compress.py`](lib/search/compress.py) | Coordinate compression |
+| [`lib/search/permutation.py`](lib/search/permutation.py) | Permutations (`next_permutation`, unique permutations) |
+| [`lib/search/prefix_sum.py`](lib/search/prefix_sum.py) | 1D and 2D prefix sums |
+| [`lib/search/two_pointers.py`](lib/search/two_pointers.py) | Two pointers |
+| [`lib/string/kmp.py`](lib/string/kmp.py) | KMP (prefix function, pattern search) |
+| [`lib/string/manacher.py`](lib/string/manacher.py) | Manacher (longest palindromes) |
+| [`lib/string/rolling_hash.py`](lib/string/rolling_hash.py) | Rolling hash (mod 2^61 - 1) |
+| [`lib/string/z_algorithm.py`](lib/string/z_algorithm.py) | Z-algorithm |
+| [`lib/util/grid.py`](lib/util/grid.py) | Grid helpers (neighbors, rotation, input) |
+| [`lib/util/leetcode.py`](lib/util/leetcode.py) | LeetCode helpers (TreeNode / ListNode from list notation) |
+
+### Directory layout
+
+| Directory | Contents |
+|---|---|
+| `lib/ds/` | Data structures (Union-Find, BIT, segment trees, ...) |
+| `lib/graph/` | Graph algorithms |
+| `lib/math/` | Number theory and combinatorics |
+| `lib/search/` | Binary search and brute force |
+| `lib/string/` | String algorithms |
+| `lib/dp/` | Dynamic programming |
+| `lib/util/` | I/O and LeetCode helpers |
+| `examples/` | Solutions to specific problems |
+| `ref/` | Practice problem links by topic |
+| `go/` | Go template |
+| `tests/` | pytest tests |
+
+### Tests
+
+```bash
+pip install pytest
+python -m pytest -q
+```
+
+GitHub Actions runs the tests on both CPython 3.11 and PyPy 3.10.
+
+## 日本語
+
+[English](#english) | **日本語**
+
+AtCoder / LeetCode などで使う、Python の競技プログラミング用ライブラリ。
+
+### 使い方
 
 - `lib/` の各ファイルは **自己完結したスニペット**。必要なファイルの中身をそのまま提出コードに貼り付けて使う。
 - AtCoder では `template.py` をコピーして `main()` に解答を書く。
 - LeetCode では `class Solution` の外（上）に関数・クラスを貼り付ける。
 - 詳しい使い方と注意点は [docs/usage.md](docs/usage.md) を参照。
 
-## スニペットの規約
+### スニペットの規約
 
 1. 標準ライブラリ以外に依存しない（他のスニペットも import しない）
 2. トップレベルは定義のみ。動作例は docstring か `if __name__ == "__main__":` に書く
@@ -17,7 +117,7 @@ AtCoder / LeetCode 用の Python 競技プログラミングライブラリ。
 4. 問題固有の解答コードは `examples/` に置く
 5. PyPy で速い書き方を優先する（深い再帰を避ける）
 
-## スニペット一覧
+### スニペット一覧
 
 | ファイル | 内容 |
 |---|---|
@@ -67,7 +167,7 @@ AtCoder / LeetCode 用の Python 競技プログラミングライブラリ。
 | [`lib/util/grid.py`](lib/util/grid.py) | グリッド問題のユーティリティ |
 | [`lib/util/leetcode.py`](lib/util/leetcode.py) | LeetCode のローカル実行用ヘルパー |
 
-## ディレクトリ構成
+### ディレクトリ構成
 
 | ディレクトリ | 内容 |
 |---|---|
@@ -83,7 +183,7 @@ AtCoder / LeetCode 用の Python 競技プログラミングライブラリ。
 | `go/` | Go 用テンプレート |
 | `tests/` | pytest によるテスト |
 
-## テスト
+### テスト
 
 ```bash
 pip install pytest
