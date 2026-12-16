@@ -7,19 +7,19 @@ RollingHash(s)
 """
 import random
 
-MOD = (1 << 61) - 1
+RH_MOD = (1 << 61) - 1
 
 
 class RollingHash:
     def __init__(self, s, base=None):
-        self.base = base or random.randrange(10**5, MOD - 1)
+        self.base = base or random.randrange(10**5, RH_MOD - 1)
         n = len(s)
         self.h = [0] * (n + 1)
         self.pw = [1] * (n + 1)
         for i, c in enumerate(s):
             v = ord(c) if isinstance(c, str) else c
-            self.h[i + 1] = (self.h[i] * self.base + v) % MOD
-            self.pw[i + 1] = self.pw[i] * self.base % MOD
+            self.h[i + 1] = (self.h[i] * self.base + v) % RH_MOD
+            self.pw[i + 1] = self.pw[i] * self.base % RH_MOD
 
     def get(self, l, r):
-        return (self.h[r] - self.h[l] * self.pw[r - l]) % MOD
+        return (self.h[r] - self.h[l] * self.pw[r - l]) % RH_MOD

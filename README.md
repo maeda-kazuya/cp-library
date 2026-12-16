@@ -7,6 +7,7 @@ AtCoder / LeetCode 用の Python 競技プログラミングライブラリ。
 - `lib/` の各ファイルは **自己完結したスニペット**。必要なファイルの中身をそのまま提出コードに貼り付けて使う。
 - AtCoder では `template.py` をコピーして `main()` に解答を書く。
 - LeetCode では `class Solution` の外（上）に関数・クラスを貼り付ける。
+- 詳しい使い方と注意点は [docs/usage.md](docs/usage.md) を参照。
 
 ## スニペットの規約
 
