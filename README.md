@@ -2,8 +2,6 @@
 
 **English** | [日本語](#日本語)
 
-## English
-
 A Python library for competitive programming (AtCoder, LeetCode and other judges).
 
 ### Usage
@@ -95,8 +93,6 @@ python -m pytest -q
 ```
 
 GitHub Actions runs the tests on both CPython 3.11 and PyPy 3.10.
-
-## 日本語
 
 [English](#english) | **日本語**
 
